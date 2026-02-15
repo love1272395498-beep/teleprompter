@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智能提词器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 编辑模式 -->
+  <div id="edit-mode">
+    <div class="edit-header">
+      <h1>智能提词器</h1>
+      <p class="subtitle">粘贴文案 → 点击开始 → 对着麦克风朗读</p>
+    </div>
+    <div class="edit-body">
+      <textarea id="script-input" placeholder="在此粘贴你的文案..."></textarea>
+      <div class="edit-controls">
+        <div class="font-size-control">
+          <label>字体大小</label>
+          <input type="range" id="font-size-slider" min="20" max="72" value="36">
+          <span id="font-size-label">36px</span>
+        </div>
+        <button id="btn-start" class="btn-primary">开始朗读</button>
+      </div>
+    </div>
+    <div id="browser-warning" class="warning" style="display:none;">
+      当前浏览器不支持语音识别，请使用 Chrome 或 Edge 浏览器。
+    </div>
+  </div>
+
+  <!-- 朗读模式 -->
+  <div id="read-mode" style="display:none;">
+    <div class="read-toolbar">
+      <div class="toolbar-left">
+        <button id="btn-stop" class="btn-toolbar">停止</button>
+        <button id="btn-pause" class="btn-toolbar">暂停</button>
+      </div>
+      <div class="toolbar-center">
+        <span id="progress-text">0%</span>
+        <div id="progress-bar"><div id="progress-fill"></div></div>
+      </div>
+      <div class="toolbar-right">
+        <span id="mic-status" class="mic-on">🎤 识别中</span>
+      </div>
+    </div>
+    <div id="teleprompter-container">
+      <div id="teleprompter-text"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
